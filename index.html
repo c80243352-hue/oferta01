@@ -299,9 +299,12 @@
   .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
   .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .hero::after { animation: none; } body::after { display: none; } }
+.locked .gated{display:none!important}
+.gated{animation:ungate .8s ease both}
+@keyframes ungate{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 </style>
 </head>
-<body>
+<body class="locked">
 
 
 <div class="topbar">Atenção: assista ao vídeo até o final e veja o ritual de 7 minutos</div>
@@ -323,7 +326,7 @@
       </div>
     </div>
 
-    <div class="cta-block">
+    <div class="cta-block gated">
       <a class="cta" href="#oferta">Quero apagar a mente e dormir em paz</a>
       <p class="micro">
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Acesso imediato</span>
@@ -335,7 +338,7 @@
 </section>
 
 <!-- ===== 3. LEAD ===== -->
-<section class="lead alt">
+<section class="lead alt gated">
   <div class="wrap">
     <span class="eyebrow left">O problema</span>
     <h2>O corpo está destruído. <span class="hl">A cabeça não.</span></h2>
@@ -351,7 +354,7 @@
 </section>
 
 <!-- ===== 4. HISTÓRIA ===== -->
-<section class="story">
+<section class="story gated">
   <div class="wrap">
     <div class="head">
       <div class="avatar"><span aria-hidden="true">GS</span><img src="https://i.ibb.co/vCRGd48W/W9hi-F.jpg" alt="Gabriella Sampaio" width="132" height="132" loading="lazy" decoding="async" onerror="this.remove()"></div>
@@ -368,7 +371,7 @@
 </section>
 
 <!-- ===== 5. PITCH ===== -->
-<section class="pitch dark center">
+<section class="pitch dark center gated">
   <div class="wrap">
     <span class="eyebrow">Apresentando</span>
     <h2>Protocolo <span class="hl">Apagão Noturno</span></h2>
@@ -406,7 +409,7 @@
 </section>
 
 <!-- ===== 6. EVIDÊNCIA ===== -->
-<section class="proof alt">
+<section class="proof alt gated">
   <div class="wrap">
     <span class="eyebrow left">Por que não funcionou</span>
     <h2>Por que chá e meditação <span class="hl">não funcionam</span> com você?</h2>
@@ -431,7 +434,7 @@
 </section>
 
 <!-- ===== 7. OFERTA ===== -->
-<section class="offer" id="oferta">
+<section class="offer gated" id="oferta">
   <div class="wrap center">
     <span class="eyebrow">A oferta</span>
     <h2>Veja tudo o que você <span class="hl">recebe hoje</span></h2>
@@ -459,7 +462,7 @@
 </section>
 
 <!-- ===== 8. ACORDO ===== -->
-<section class="deal">
+<section class="deal gated">
   <div class="wrap">
     <div class="grid">
       <div class="seal" aria-hidden="true">
@@ -497,7 +500,7 @@
 </section>
 
 <!-- ===== 9. Q&A ===== -->
-<section class="qa alt">
+<section class="qa alt gated">
   <div class="wrap">
     <div class="center"><span class="eyebrow">Dúvidas</span></div>
     <h2>Perguntas <span class="hl">frequentes</span></h2>
@@ -525,7 +528,7 @@
   </div>
 </footer>
 
-<div class="dock" id="dock" aria-hidden="true">
+<div class="dock gated" id="dock" aria-hidden="true">
   <span class="p">R$ 27,90</span>
   <a class="cta" href="#" data-checkout tabindex="-1">Quero o protocolo</a>
 </div>
@@ -533,7 +536,7 @@
 <script>
 (function () {
   // Troque pelo link de checkout da Kiwify.
-  var CHECKOUT_URL = "#";
+  var CHECKOUT_URL = "https://pay.kiwify.com.br/0zQ9zGy";
   document.querySelectorAll("[data-checkout]").forEach(function (a) { a.setAttribute("href", CHECKOUT_URL); });
 
   // Player do Vimeo sem barra de controles. Começa parado; o toque carrega o vídeo com som.
@@ -543,6 +546,7 @@
   if (hit) hit.addEventListener("click", function () {
     frame.setAttribute("src", frame.getAttribute("src") + "&autoplay=1");
     player.classList.add("unlocked");
+    started = true; if (vimeoReady) attach();
   });
 
   var dock = document.getElementById("dock");
@@ -555,6 +559,29 @@
     dock.classList.toggle("on", on);
     dock.setAttribute("aria-hidden", on ? "false" : "true");
     dock.querySelector("a").setAttribute("tabindex", on ? "0" : "-1");
+  }
+
+  // Libera o restante da página quando o vídeo chega em 5:48 (348 s).
+  var UNLOCK_AT = 348;
+  function unlock() {
+    document.body.classList.remove("locked");
+    try { localStorage.setItem("apagao_unlocked", "1"); } catch (e) {}
+    dockState();
+  }
+  var vimeoReady = false, started = false, attached = false;
+  function attach() {
+    if (attached) return; attached = true;
+    var vp = new Vimeo.Player(frame);
+    vp.on("timeupdate", function (d) { if (d.seconds >= UNLOCK_AT) { unlock(); vp.off("timeupdate"); } });
+  }
+  var already = false;
+  try { already = localStorage.getItem("apagao_unlocked") === "1"; } catch (e) {}
+  if (already) { document.body.classList.remove("locked"); }
+  else {
+    var vs = document.createElement("script");
+    vs.src = "https://player.vimeo.com/api/player.js";
+    vs.onload = function () { vimeoReady = true; if (started) attach(); };
+    document.head.appendChild(vs);
   }
   window.addEventListener("scroll", dockState, { passive: true });
   window.addEventListener("resize", dockState);
