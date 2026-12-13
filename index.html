@@ -549,6 +549,7 @@
     started = true; if (vimeoReady) attach();
   });
 
+  var seenOffer = false; // preço só aparece depois que a pessoa chega na seção da oferta
   var dock = document.getElementById("dock");
   var offer = document.getElementById("oferta");
   function dockState() {
@@ -556,6 +557,9 @@
     var r = offer.getBoundingClientRect();
     var inOffer = r.top < window.innerHeight * 0.7 && r.bottom > 0;
     var on = past && !inOffer;
+    if (r.top < window.innerHeight) seenOffer = true;
+    var pr = dock.querySelector(".p");
+    if (pr) pr.style.display = seenOffer ? "" : "none";
     dock.classList.toggle("on", on);
     dock.setAttribute("aria-hidden", on ? "false" : "true");
     dock.querySelector("a").setAttribute("tabindex", on ? "0" : "-1");
