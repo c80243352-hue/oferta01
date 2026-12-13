@@ -304,7 +304,7 @@
 @keyframes ungate{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 </style>
 </head>
-<body class="locked">
+<body>
 
 
 <div class="topbar">Atenção: assista ao vídeo até o final e veja o ritual de 7 minutos</div>
@@ -562,12 +562,14 @@
   }
 
   // Libera o restante da página quando o vídeo chega em 5:48 (348 s).
+  var LOCK_ENABLED = false; // true = bloqueia o restante da página até UNLOCK_AT
   var UNLOCK_AT = 348;
   function unlock() {
     document.body.classList.remove("locked");
     try { localStorage.setItem("apagao_unlocked", "1"); } catch (e) {}
     dockState();
   }
+  if (LOCK_ENABLED) document.body.classList.add("locked");
   var vimeoReady = false, started = false, attached = false;
   function attach() {
     if (attached) return; attached = true;
@@ -576,7 +578,7 @@
   }
   var already = false;
   try { already = localStorage.getItem("apagao_unlocked") === "1"; } catch (e) {}
-  if (already) { document.body.classList.remove("locked"); }
+  if (!LOCK_ENABLED || already) { document.body.classList.remove("locked"); }
   else {
     var vs = document.createElement("script");
     vs.src = "https://player.vimeo.com/api/player.js";
