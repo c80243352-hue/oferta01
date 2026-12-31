@@ -26,10 +26,19 @@ footer{background:var(--mist);font-size:16px;text-align:center}footer details{te
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.price{transition:none}}
 #timer.on{display:block}
 .pay{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 0;padding:0;font-size:16px}.pay span{border:1px solid #ffffff66;border-radius:8px;padding:6px 14px}
+.video{position:relative;aspect-ratio:16/9;margin:28px 0 0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 40px #0008}
+.video iframe,.video button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;color:#fff;font:700 18px 'Source Sans 3',sans-serif;background:radial-gradient(circle,#24533f,#07150f)}
+.video button:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+.play{width:78px;height:78px;border-radius:50%;background:var(--gold);position:relative;animation:pulse 1.6s infinite}
+.play::after{content:"";position:absolute;left:31px;top:23px;border:16px solid transparent;border-left:25px solid var(--green);border-right:0}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #f2c14eaa}100%{box-shadow:0 0 0 28px #f2c14e00}}
+@media(prefers-reduced-motion:reduce){.play{animation:none}}
+h1 span{display:block;margin-top:14px;font-size:.66em;font-weight:600;line-height:1.35;color:var(--gold)}
 </style><noscript><style>.price{opacity:1}#timer{display:none}</style></noscript></head><body>
-<div id="timer" class="promo">Bônus 1, Planilha dos 4 Celeiros, somente até hoje, 30/12, às 23:59 <span id="clock"></span></div>
-<header><div class="w"><h1>Saiba o que fazer com a provisão de Deus em 2027 e a prosperidade o perseguirá</h1>
-<p>Plano de 21 dias em PDF, com uma ação por dia.</p>
+<div id="timer" class="promo">Bônus 1, Planilha dos 4 Celeiros, somente até hoje, 31/12, às 23:59 <span id="clock"></span></div>
+<header><div class="w"><h1>Seu dinheiro entra e evapora?<span>Veja o que José fez antes da seca chegar</span></h1>
+<div class="video" id="video"><button type="button" aria-label="Assistir ao vídeo"><span class="play"></span><strong>Toque para assistir</strong></button></div>
 <a class="btn" href="#oferta">QUERO MONTAR MEU CELEIRO</a></div></header>
 <section><div class="w"><h2>O erro silencioso que faz a provisão escorrer pelos dedos</h2>
 <p>Existe um erro que quase todo mundo comete — inclusive pessoas de fé, trabalhadoras e honestas — quando finalmente recebem uma bênção financeira.</p><p>Elas acreditam que o milagre termina quando o dinheiro entra na conta.</p><p><strong>Mas a história de José do Egito prova o exato oposto.</strong></p><p>Quando o Faraó sonhou com as sete vacas gordas e as sete espigas cheias, o recado de Deus era claro: o Egito estava prestes a receber a maior provisão da sua história. A terra iria transbordar. As colheitas seriam tão absurdas que ninguém conseguiria sequer contar a quantidade de grãos.</p><p>Mas pense comigo: o que teria acontecido se o Egito tivesse feito o que a maioria das pessoas faz hoje?</p><p>Se eles tivessem comemorado a fartura, elevado o padrão de vida, gasto tudo no momento bom e dito “ano que vem Deus manda mais”... sete anos depois, quando a seca chegou, o império inteiro teria morrido de fome.</p>
@@ -45,7 +54,7 @@ footer{background:var(--mist);font-size:16px;text-align:center}footer details{te
 <h3>De onde vem o método</h3><p>Você pode conferir na sua própria Bíblia: José propõe guardar a quinta parte na fartura (Gênesis 41:34), armazena o alimento (41:48-49) e, quando a fome chega, é a ele que todos recorrem (41:55-57).</p><p>O material é educativo e transforma esse princípio em passos para o orçamento de uma casa.</p></div></section>
 <section class="dark" id="oferta"><div class="w"><h2>Tudo o que você recebe</h2><ul>
 <li><strong>O Celeiro de José:</strong> o plano de 21 dias em PDF.</li>
-<li class="promo"><strong>Bônus 1, Planilha dos 4 Celeiros:</strong> imprima e saiba por onde começar. Somente até hoje, 30/12, às 23:59.</li>
+<li class="promo"><strong>Bônus 1, Planilha dos 4 Celeiros:</strong> imprima e saiba por onde começar. Somente até hoje, 31/12, às 23:59.</li>
 </ul>
 <div class="price" id="price">Tudo por apenas<b>R$ 19,90</b>Pagamento único e acesso digital</div>
 <a class="btn" href="https://pay.kiwify.com.br/0zQ9zGy">SIM, QUERO MEU CELEIRO AGORA</a>
@@ -56,7 +65,7 @@ footer{background:var(--mist);font-size:16px;text-align:center}footer details{te
 <a class="btn" href="https://pay.kiwify.com.br/0zQ9zGy">QUERO COMEÇAR 2027 COM UM PLANO</a></div></section>
 <section><div class="w"><h2>Perguntas frequentes</h2><details><summary>Funciona para quem está endividado?</summary><p>O plano tem uma etapa para listar e ordenar as dívidas. O resultado depende da sua renda, das dívidas e da sua aplicação.</p></details><details><summary>Quanto tempo leva?</summary><p>São 21 dias, com uma ação por dia.</p></details><details><summary>Preciso entender de finanças ou usar planilha no computador?</summary><p>Não. A planilha é imprimível e pode ser preenchida à mão.</p></details><details><summary>Preciso ser dizimista?</summary><p>Não. O celeiro das primícias segue a sua fé e a sua consciência.</p></details><details><summary>O material é impresso?</summary><p>Não. São arquivos PDF, legíveis no celular.</p></details><details><summary>E se eu não gostar?</summary><p>Você tem 30 dias para pedir o reembolso.</p></details><details><summary>Vou ficar rico com este material?</summary><p>Não prometemos riqueza nem resultado garantido. Entregamos um método de organização baseado em princípios bíblicos.</p></details></div></section>
 <footer><div class="w"><p><strong>Compra com pagamento pela Kiwify, entrega digital e 30 dias de garantia.</strong></p>
-<details><summary>Política de privacidade</summary><p>Esta página não pede nem armazena seus dados pessoais. Os dados informados na compra são tratados pela Kiwify, conforme a política dela, para processar o pagamento e entregar o material. As fontes da página são carregadas do Google Fonts. Pela LGPD, você pode pedir acesso, correção ou exclusão dos seus dados.</p></details>
+<details><summary>Política de privacidade</summary><p>Esta página não pede nem armazena seus dados pessoais. Os dados informados na compra são tratados pela Kiwify, conforme a política dela, para processar o pagamento e entregar o material. As fontes da página são carregadas do Google Fonts e, ao tocar no play, o vídeo é carregado do Vimeo. Pela LGPD, você pode pedir acesso, correção ou exclusão dos seus dados.</p></details>
 <details><summary>Termos de uso</summary><p>O material é digital, educativo e de uso pessoal; não pode ser revendido ou redistribuído. Os resultados dependem da situação e da aplicação de cada pessoa. O reembolso pode ser pedido em até 30 dias após a compra, pela Kiwify.</p></details>
 <p id="contato"></p><p>© 2026 O Celeiro de José</p></div></footer>
 <script>
@@ -64,7 +73,7 @@ footer{background:var(--mist);font-size:16px;text-align:center}footer details{te
 const NOME="", DOCUMENTO="", EMAIL="";
 document.getElementById("contato").textContent=[NOME,DOCUMENTO&&"CNPJ/CPF: "+DOCUMENTO,EMAIL&&"Contato: "+EMAIL].filter(Boolean).join(" | ");
 // Prazo fixo do bônus (horário de Brasília). Não reinicia.
-const FIM=new Date("2026-12-30T23:59:00-03:00");
+const FIM=new Date("2026-12-31T23:59:00-03:00");
 function tick(){const s=Math.floor((FIM-Date.now())/1000);
 if(s<=0){document.querySelectorAll(".promo").forEach(e=>e.remove());return}
 const d=n=>String(n).padStart(2,"0");
@@ -75,4 +84,11 @@ function bar(){if(t)t.classList.toggle("on",plano.getBoundingClientRect().top<in
 addEventListener("scroll",bar,{passive:true});bar();
 const p=document.getElementById("price");
 if("IntersectionObserver"in window)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){p.classList.add("on");o.disconnect()}},{threshold:.4}).observe(p);else p.classList.add("on");
+const v=document.getElementById("video");
+v.querySelector("button").addEventListener("click",()=>{
+const f=document.createElement("iframe");
+f.src="https://player.vimeo.com/video/1232587509?autopause=0&player_id=0&app_id=58479&loop=1&autoplay=1";
+f.allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
+f.referrerPolicy="strict-origin-when-cross-origin";f.title="Ouça até o final";
+v.replaceChildren(f);});
 </script></body></html>
